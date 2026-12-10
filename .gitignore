@@ -1,0 +1,55 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+apps/api/.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+apps/web/dist/
+apps/web/build/
+*.tsbuildinfo
+.npm/
+.pnpm-store/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Docker / local data
+infra/postgres/data/
+infra/kafka/data/
+*.log
+
+# Test / Playwright
+test-results/
+playwright-report/
+coverage/
+
+# Generated from schemas (Phase 2 may choose to commit or generate in CI)
+# packages/shared-py/**/generated/
+# packages/shared-ts/**/generated/

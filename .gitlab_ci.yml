@@ -1,0 +1,95 @@
+# CI disabled — uncomment jobs below when you want pipelines again.
+# File GitLab uses: .gitlab-ci.yml (repo root)
+
+workflow:
+  rules:
+    - when: never
+
+# # DenkByte GitLab CI
+#
+# stages:
+#   - lint
+#   - test
+#   - build
+#
+# variables:
+#   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+#   npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
+#
+# cache:
+#   key: "${CI_COMMIT_REF_SLUG}"
+#   paths:
+#     - .cache/pip
+#     - .cache/npm
+#
+# workflow:
+#   rules:
+#     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+#     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+#     - if: $CI_COMMIT_BRANCH
+#
+# # --- Lint ---
+#
+# lint:docs:
+#   stage: lint
+#   image: alpine:3.20
+#   script:
+#     - echo "Checking required Phase 1 docs exist"
+#     - test -f README.md
+#     - test -f docs/architecture/overview.md
+#     - test -f docs/data-flow.md
+#     - test -f docs/agent-roles.md
+#     - test -f docs/decisions/0001-storage-split.md
+#     - test -f docs/decisions/0002-transactional-outbox.md
+#     - test -f docs/decisions/0003-kafka-topics.md
+#     - test -f CODEOWNERS
+#     - test -f docker-compose.yml
+#   allow_failure: false
+#
+# lint:api:
+#   stage: lint
+#   image: python:3.12-slim
+#   script:
+#     - echo "Phase 1: API lint placeholder (enable ruff/mypy in Phase 3)"
+#     - test -d apps/api
+#   rules:
+#     - changes:
+#         - apps/api/**/*
+#         - packages/shared-py/**/*
+#         - packages/event-schemas/**/*
+#
+# lint:web:
+#   stage: lint
+#   image: node:22-alpine
+#   script:
+#     - echo "Phase 1: Web lint placeholder (enable eslint/tsc in Phase 3)"
+#     - test -d apps/web
+#   rules:
+#     - changes:
+#         - apps/web/**/*
+#         - packages/shared-ts/**/*
+#         - packages/event-schemas/**/*
+#
+# # --- Test ---
+#
+# test:unit:
+#   stage: test
+#   image: python:3.12-slim
+#   script:
+#     - echo "Phase 1: no unit tests yet (pytest from Phase 3)"
+#   allow_failure: true
+#
+# # --- Build ---
+#
+# build:compose-config:
+#   stage: build
+#   image: docker:27
+#   services:
+#     - docker:27-dind
+#   script:
+#     - docker compose -f docker-compose.yml config
+#   rules:
+#     - changes:
+#         - docker-compose.yml
+#         - infra/**/*
+#         - .env.example

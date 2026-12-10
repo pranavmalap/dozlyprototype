@@ -1,0 +1,107 @@
+# DenkByte local stack
+# Default: postgres + api + web
+# Optional Kafka: docker compose --profile kafka up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: denkbyte-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-denkbyte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-denkbyte}
+      POSTGRES_DB: ${POSTGRES_DB:-denkbyte}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - denkbyte_pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-denkbyte} -d ${POSTGRES_DB:-denkbyte}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: denkbyte-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-denkbyte}:${POSTGRES_PASSWORD:-denkbyte}@postgres:5432/${POSTGRES_DB:-denkbyte}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      SESSION_SECRET: ${SESSION_SECRET:-local-demo-only}
+      DEMO_PACING_MS: ${DEMO_PACING_MS:-900}
+      CHECKPOINTER: ${CHECKPOINTER:-postgres}
+      DEMO_FAULT: ${DEMO_FAULT:-}
+      # Empty key = deterministic mock LLM (see README).
+      SAIA_API_KEY: ${SAIA_API_KEY:-}
+      SAIA_BASE_URL: ${SAIA_BASE_URL:-https://chat-ai.academiccloud.de/v1}
+      SAIA_MODEL: ${SAIA_MODEL:-meta-llama-3.1-8b-instruct}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        # Same-origin: nginx in the web container proxies /api/* to the api service.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    container_name: denkbyte-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-5173}:80"
+    depends_on:
+      - api
+
+  # Apache Kafka (optional) — enable with: docker compose --profile kafka up -d
+  kafka:
+    profiles: ["kafka"]
+    image: apache/kafka:3.8.1
+    container_name: denkbyte-kafka
+    restart: unless-stopped
+    ports:
+      - "${KAFKA_PORT:-9092}:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # Two client listeners, because clients reconnect to the *advertised* address:
+      #   INTERNAL kafka:19092  -> other containers on the Compose network
+      #   EXTERNAL localhost:9092 -> tools/services running on the host (port-mapped)
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:19092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:19092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - denkbyte_kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  denkbyte_pg_data:
+  denkbyte_kafka_data:
