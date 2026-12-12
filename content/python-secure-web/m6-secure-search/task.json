@@ -1,0 +1,106 @@
+{
+  "key": "m6-secure-search",
+  "module": "M6",
+  "title": "Secure Product Search",
+  "type": "graded",
+  "version": 3,
+  "rubric_version": "m6-rubric-v2",
+  "files": {
+    "starter": [
+      "starter/search.py"
+    ],
+    "visible_tests": [
+      "tests/conftest.py",
+      "tests/test_search.py"
+    ],
+    "hidden_tests": [
+      "hidden/test_search_hidden.py"
+    ]
+  },
+  "instructions": "The shop needs a search box. Write `search_products(conn, term, max_price=None)` in `search.py`.\n\n- Return every product whose name contains `term`, ignoring upper/lower case, sorted by name.\n- Each product is a dict with `id`, `name` and `price`.\n- If `max_price` is given, only return products that cost **at most** that much.\n- `term` comes straight from a text field. Strip spaces, and raise `ValueError` if it is empty or longer than 50 characters.\n\nThe database is SQLite. A `products` table with `id`, `name`, `price` already exists; the tests create one in memory for you.\n\nYou can run the visible tests as often as you like. A graded submission also runs hidden tests and goes to your advisor before you get feedback.",
+  "objectives": [
+    "Query a database with parameterised SQL instead of building SQL strings",
+    "Validate user input before it reaches the database",
+    "Filter and sort results in SQL"
+  ],
+  "dimensions": [
+    "correctness",
+    "tests",
+    "security",
+    "maintainability",
+    "documentation"
+  ],
+  "rubric": [
+    {
+      "id": "correctness",
+      "name": "Correct results",
+      "points": 30
+    },
+    {
+      "id": "safe_queries",
+      "name": "Safe query building",
+      "points": 40
+    },
+    {
+      "id": "input_validation",
+      "name": "Input validation",
+      "points": 15
+    },
+    {
+      "id": "readability",
+      "name": "Readable code",
+      "points": 15
+    }
+  ],
+  "attempt_policy": {
+    "limit": 3,
+    "window": "day"
+  },
+  "length_checks": [
+    {
+      "function": "search_products",
+      "param": "term"
+    }
+  ],
+  "test_hints": {
+    "test_max_price_is_inclusive": {
+      "criterion": "correctness",
+      "file": "search.py",
+      "look_for": "price <",
+      "title": "Price filter leaves out products at exactly max_price",
+      "explain": "The comparison is strict, so a product priced exactly at the limit is dropped.",
+      "feedback": "A product that costs exactly max_price is missing from the results. The task says \"at most\", so it should be included.",
+      "fix_hint": "Use <= instead of < in the price condition."
+    }
+  },
+  "criterion_tests": {
+    "input_validation": [
+      "test_rejects_overlong_term",
+      "test_rejects_blank_term"
+    ]
+  },
+  "verification_probes": {
+    "sql_injection": {
+      "test_file": "test_injection_probe.py",
+      "test_name": "test_quote_in_term_is_not_sql",
+      "input": "' OR '1'='1",
+      "source": "probes/test_injection_probe.py"
+    }
+  },
+  "criterion_probes": {
+    "safe_queries": "sql_injection"
+  },
+  "practice_task": {
+    "title": "Practice 6.3: Placeholders everywhere",
+    "description": "Rewrite three small queries (lookup by id, search by category, price range) using ? placeholders, then try the ' OR '1'='1 input on each."
+  },
+  "fallback_practice_task": {
+    "title": "Practice 6.1: Read the query out loud",
+    "description": "Take your search function and write down, for three different inputs, the exact SQL that reaches the database."
+  },
+  "pass_score": 60,
+  "skill_map": {
+    "safe_queries": "Web security",
+    "correctness": "SQL and databases"
+  }
+}

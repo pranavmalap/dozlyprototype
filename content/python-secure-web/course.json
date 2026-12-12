@@ -1,0 +1,82 @@
+{
+  "key": "python-secure-web",
+  "title": "Python Programming and Secure Web Application Development",
+  "modules": [
+    {
+      "key": "M1",
+      "title": "Functions and arithmetic",
+      "mandatory": true,
+      "practice_dir": "practice/m1-price-calculator"
+    },
+    {
+      "key": "M2",
+      "title": "Conditions and validation",
+      "mandatory": true,
+      "practice_dir": "practice/m2-product-validator"
+    },
+    {
+      "key": "M3",
+      "title": "Lists, dictionaries, loops",
+      "mandatory": true,
+      "practice_dir": "practice/m3-shopping-cart"
+    },
+    {
+      "key": "M4",
+      "title": "OOP and modular design",
+      "mandatory": false,
+      "practice_dir": "practice/m4-product-order-models"
+    },
+    {
+      "key": "M5",
+      "title": "Testing and refactoring",
+      "mandatory": true,
+      "practice_dir": "practice/m5-invoice-refactor"
+    },
+    {
+      "key": "M6",
+      "title": "Secure programming",
+      "mandatory": true,
+      "task_dir": "m6-secure-search"
+    },
+    {
+      "key": "M7",
+      "title": "REST API and database",
+      "mandatory": true,
+      "task": {
+        "key": "m7-product-order-api",
+        "title": "Product and Order API",
+        "objectives": [
+          "Expose CRUD endpoints with FastAPI",
+          "Persist data with SQLAlchemy"
+        ]
+      }
+    },
+    {
+      "key": "M8",
+      "title": "Authentication and documentation",
+      "mandatory": false,
+      "task": {
+        "key": "m8-protected-api",
+        "title": "Protected API",
+        "objectives": [
+          "Protect endpoints with tokens",
+          "Document the API for other developers"
+        ]
+      }
+    },
+    {
+      "key": "final",
+      "title": "Integrated application",
+      "mandatory": true,
+      "task": {
+        "key": "final-shop-backend",
+        "title": "Online-Shop Backend",
+        "type": "final",
+        "objectives": [
+          "Combine M1-M8 into one backend",
+          "Defend your design choices"
+        ]
+      }
+    }
+  ]
+}

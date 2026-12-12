@@ -1,0 +1,14 @@
+{
+  "key": "m3-shopping-cart",
+  "title": "Shopping Cart",
+  "type": "practice",
+  "version": 1,
+  "rubric_version": "m3-rubric-v1",
+  "filename": "cart.py",
+  "skill": "Data structures",
+  "objectives": [
+    "Store items in lists and dicts",
+    "Loop to compute totals"
+  ],
+  "instructions": "A cart is a list of dicts like `{\"name\": \"Tasse\", \"price\": 3.5, \"qty\": 2}`. Write three functions in `cart.py`.\n\n- `add_item(cart, name, price, qty=1)` adds the item. If an item with that name is already in the cart, add to its `qty` instead of adding a second entry.\n- `cart_total(cart)` is the sum of `price * qty`, rounded to 2 decimals.\n- `most_expensive(cart)` returns the name of the item with the highest unit price, or `None` for an empty cart.\n\nWhen all tests pass, the module counts as done."
+}

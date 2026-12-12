@@ -1,0 +1,14 @@
+{
+  "key": "m2-product-validator",
+  "title": "Product Validator",
+  "type": "practice",
+  "version": 1,
+  "rubric_version": "m2-rubric-v1",
+  "filename": "validate.py",
+  "skill": "Control flow",
+  "objectives": [
+    "Use if/elif/else for business rules",
+    "Raise errors for invalid input"
+  ],
+  "instructions": "New products come in from a form. Write two functions in `validate.py`.\n\n- `validate_product(name, price, stock)` returns a dict with `name`, `price` and `stock`. The name is stripped of spaces. Raise `ValueError` if the name is empty or longer than 60 characters, if the price is not above 0, or if the stock is negative.\n- `shipping_cost(total)` is 0.0 for orders of 50 or more, otherwise 4.9.\n\nWhen all tests pass, the module counts as done."
+}

@@ -1,0 +1,14 @@
+{
+  "key": "m1-price-calculator",
+  "title": "Price Calculator",
+  "type": "practice",
+  "version": 1,
+  "rubric_version": "m1-rubric-v1",
+  "filename": "price.py",
+  "skill": "Python basics",
+  "objectives": [
+    "Write functions with parameters and return values",
+    "Round money correctly"
+  ],
+  "instructions": "The shop stores net prices. Write two small functions in `price.py`.\n\n- `gross_price(net, vat_rate=0.19)` returns the price including VAT, rounded to 2 decimals.\n- `discounted(price, percent)` takes `percent` off the price (20 means 20 %), rounded to 2 decimals.\n\nBoth return numbers, they don't print anything. Run the tests as often as you like. When all of them pass, the module counts as done."
+}

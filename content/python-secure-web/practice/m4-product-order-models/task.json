@@ -1,0 +1,14 @@
+{
+  "key": "m4-product-order-models",
+  "title": "Product and Order Models",
+  "type": "practice",
+  "version": 1,
+  "rubric_version": "m4-rubric-v1",
+  "filename": "models.py",
+  "skill": "OOP",
+  "objectives": [
+    "Model products and orders as classes",
+    "Keep data and behaviour together"
+  ],
+  "instructions": "This module is optional, but the classes come back later. Write two classes in `models.py`.\n\n- `Product(name, price)` keeps both as attributes. `str(product)` gives `Teekanne (12.90 EUR)`.\n- `Order()` starts empty. `add(product, qty=1)` puts a line on the order, `total()` is the sum of price times qty rounded to 2 decimals, and `len(order)` is the number of units on it (not the number of lines).\n\nWhen all tests pass, the module counts as done."
+}

@@ -1,0 +1,14 @@
+{
+  "key": "m5-invoice-refactor",
+  "title": "Refactor the Invoice",
+  "type": "practice",
+  "version": 1,
+  "rubric_version": "m5-rubric-v1",
+  "filename": "invoice.py",
+  "skill": "Testing",
+  "objectives": [
+    "Read tests as a specification",
+    "Refactor without changing behaviour"
+  ],
+  "instructions": "`print_invoice` already works, but it does three things at once and nobody can test the parts. Refactor `invoice.py` so the tests pass:\n\n- `line_total(price, qty)` returns the total of one line, rounded to 2 decimals.\n- `format_line(name, price, qty)` returns `Tasse x2  7.00`: name, `x`, qty, two spaces, then the line total with 2 decimals.\n- `print_invoice(items)` keeps returning the same text as before, now built from the two helpers. `items` is a list of `(name, price, qty)` tuples.\n\nThe existing behaviour must not change. The tests use a pytest fixture, take a look at how. When all tests pass, the module counts as done."
+}
